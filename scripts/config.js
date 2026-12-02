@@ -8,13 +8,14 @@ export const SPARROW_CONFIG = {
   websiteRepoUrl: "https://github.com/Sparrow-Messenger/sparrow-messenger",
 
   docsHomeUrl: "https://cbgm.github.io/Sparrow/",
-  docsServerTerminalUrl: "https://github.com/cbgm/Sparrow/blob/release/1.0.0/docs/server/installation.md#2-terminal-ssh-no-desktop",
-  docsServerCoolifyUrl: "https://github.com/cbgm/Sparrow/blob/release/1.0.0/docs/server/coolify-deployment.md",
-  docsServerInstallerUrl: "https://github.com/cbgm/Sparrow/blob/release/1.0.0/docs/server/installation.md#1-installer-window",
+  docsServerTerminalUrl: "https://github.com/cbgm/Sparrow/blob/master/docs/server/installation.md#2-terminal-ssh-no-desktop",
+  docsServerCoolifyUrl: "https://github.com/cbgm/Sparrow/blob/master/docs/server/coolify-deployment.md",
+  docsServerInstallerUrl: "https://github.com/cbgm/Sparrow/blob/master/docs/server/installation.md#1-installer-window",
   docsServerOverviewUrl: "https://cbgm.github.io/Sparrow/server/overview/",
   docsWhySparrowUrl: "https://cbgm.github.io/Sparrow/why-sparrow/",
   docsTransportUrl: "https://cbgm.github.io/Sparrow/features/transport/",
 
+  betaReleaseUrl: "https://github.com/cbgm/Sparrow/releases/tag/v1.0.0-beta.1",
   youtubeVideoUrl: "https://youtu.be/olWN2dFN11Y?si=si3Jy6sL2xDPxl-F",
   youtubeVideoId: "olWN2dFN11Y",
 
