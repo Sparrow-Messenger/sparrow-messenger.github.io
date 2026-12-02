@@ -210,6 +210,28 @@ h1 {
   margin-bottom: 2.25rem;
 }
 
+.hero .hero-actions {
+  margin-bottom: 2.25rem;
+}
+
+.beta-cta-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.beta-note {
+  max-width: 13rem;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

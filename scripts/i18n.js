@@ -23,7 +23,8 @@ export const TRANSLATIONS = {
       logoAria: "Sparrow logo",
       subtitle:
         "Sparrow protects your messages on your phone before they’re sent. Independent communities can help deliver them, so one company doesn’t have to run the whole service.",
-      ctaBeta: "Request beta access",
+      ctaBeta: "Get beta now",
+      registrationHint: "Currently, only 8 phone registration slots are available per day.",
       ctaHowItWorks: "See how messages travel",
       ctaGithub: "View on GitHub",
       ctaVideo: "Watch product video",
@@ -245,7 +246,8 @@ export const TRANSLATIONS = {
       logoAria: "Sparrow-Logo",
       subtitle:
         "Sparrow schützt deine Nachrichten auf deinem Handy, bevor du sie sendest. Unabhängige Gemeinschaften können bei der Zustellung helfen – so muss nicht ein einzelnes Unternehmen den ganzen Dienst betreiben.",
-      ctaBeta: "Beta-Zugang anfragen",
+      ctaBeta: "Jetzt Beta erhalten",
+      registrationHint: "Derzeit gibt es nur 8 Registrierungsplätze für Telefonnummern pro Tag.",
       ctaHowItWorks: "So kommen Nachrichten an",
       ctaGithub: "Auf GitHub ansehen",
       ctaVideo: "Produktvideo ansehen",
