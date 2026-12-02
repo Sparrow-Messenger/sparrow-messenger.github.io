@@ -1,4 +1,4 @@
-import { CHANGELOG_I18N } from "./changelog.i18n.js?v=2";
+import { CHANGELOG_I18N } from "./changelog.i18n.js?v=5";
 import { SPARROW_CONFIG } from "./config.js?v=2";
 
 const STORAGE_LANG_KEY = "sparrow_lang";
@@ -6,6 +6,9 @@ const githubRepoUrl = SPARROW_CONFIG.githubRepoUrl.replace(/\/+$/, "");
 const githubRepoPath = new URL(githubRepoUrl).pathname.replace(/^\/+|\/+$/g, "");
 const githubReleasesApiUrl = new URL(`https://api.github.com/repos/${githubRepoPath}/releases`);
 githubReleasesApiUrl.searchParams.set("per_page", "20");
+const githubDevelopCommitsApiUrl = new URL(`https://api.github.com/repos/${githubRepoPath}/commits`);
+githubDevelopCommitsApiUrl.searchParams.set("sha", "develop");
+githubDevelopCommitsApiUrl.searchParams.set("per_page", "100");
 const supportedLanguages = Object.keys(CHANGELOG_I18N);
 const savedLanguage = localStorage.getItem(STORAGE_LANG_KEY);
 const initialLanguage = supportedLanguages.includes(savedLanguage)
@@ -15,6 +18,7 @@ const initialLanguage = supportedLanguages.includes(savedLanguage)
     : "en";
 let currentLanguage = initialLanguage;
 let releases = [];
+let commitsByRelease = new Map();
 let loadingState = "loading";
 
 function getNested(object, path) {
@@ -71,15 +75,49 @@ function renderEntries(dictionary) {
     }
     item.appendChild(metadata);
 
-    if (release.body) {
+    const commits = commitsByRelease.get(release.tag_name) || [];
+    if (commits.length > 0) {
       const notes = document.createElement("details");
       notes.className = "changelog-release-notes";
       const summary = document.createElement("summary");
-      summary.textContent = dictionary.releaseNotes;
-      const body = document.createElement("p");
-      body.textContent = release.body;
-      notes.append(summary, body);
+      summary.textContent = dictionary.developCommits.replace("{count}", String(commits.length));
+      const commitList = document.createElement("ul");
+      commits.forEach((commit) => {
+        const commitItem = document.createElement("li");
+        const commitLink = document.createElement("a");
+        const [subject, ...descriptionLines] = commit.commit.message.split(/\r?\n/);
+        const firstDescription = descriptionLines.find((line) => line.trim())?.trim().replace(/^[-*]\s+/, "");
+        const title = /^(feature|bugfix|release|hotfix|chore)\//i.test(subject) && firstDescription
+          ? firstDescription
+          : subject;
+        commitLink.href = commit.html_url;
+        commitLink.target = "_blank";
+        commitLink.rel = "noopener noreferrer";
+        commitLink.textContent = title;
+        commitItem.appendChild(commitLink);
+
+        const author = commit.author?.login
+          ? `@${commit.author.login}`
+          : commit.commit.author?.name;
+        if (author || commit.sha) {
+          commitItem.append(" ");
+          const metadata = document.createElement("small");
+          metadata.className = "changelog-commit-meta";
+          metadata.textContent = [
+            author ? `by ${author}` : null,
+            commit.sha ? commit.sha.slice(0, 7) : null
+          ].filter(Boolean).join(" in ");
+          commitItem.appendChild(metadata);
+        }
+        commitList.appendChild(commitItem);
+      });
+      notes.append(summary, commitList);
       item.appendChild(notes);
+    } else {
+      const noCommits = document.createElement("p");
+      noCommits.className = "changelog-no-commits";
+      noCommits.textContent = dictionary.noDevelopCommits;
+      item.appendChild(noCommits);
     }
     entryList.appendChild(item);
   });
@@ -133,6 +171,74 @@ function isValidRelease(release) {
   }
 }
 
+function isValidCommit(commit) {
+  if (
+    !commit ||
+    typeof commit !== "object" ||
+    typeof commit.sha !== "string" ||
+    typeof commit.html_url !== "string" ||
+    typeof commit.commit?.message !== "string" ||
+    typeof commit.commit?.committer?.date !== "string" ||
+    Number.isNaN(Date.parse(commit.commit.committer.date))
+  ) {
+    return false;
+  }
+
+  try {
+    const url = new URL(commit.html_url);
+    return url.protocol === "https:" && url.hostname === "github.com";
+  } catch {
+    return false;
+  }
+}
+
+async function fetchGitHubPages(apiUrl, resourceName) {
+  const results = [];
+  let page = 1;
+  let pageData;
+
+  do {
+    const pageUrl = new URL(apiUrl);
+    pageUrl.searchParams.set("page", String(page));
+    const response = await fetch(pageUrl, {
+      headers: { Accept: "application/vnd.github+json" }
+    });
+    if (!response.ok) {
+      throw new Error(`GitHub ${resourceName} API returned HTTP ${response.status}`);
+    }
+
+    pageData = await response.json();
+    if (!Array.isArray(pageData)) {
+      throw new Error(`GitHub ${resourceName} API returned an unexpected response`);
+    }
+    results.push(...pageData);
+    page += 1;
+  } while (pageData.length === 100);
+
+  return results;
+}
+
+function groupCommitsByRelease(commits, releaseList) {
+  const chronologicalReleases = [...releaseList].sort(
+    (left, right) => Date.parse(left.published_at) - Date.parse(right.published_at)
+  );
+  const groupedCommits = new Map();
+
+  chronologicalReleases.forEach((release, index) => {
+    const start = index > 0 ? Date.parse(chronologicalReleases[index - 1].published_at) : null;
+    const end = Date.parse(release.published_at);
+    groupedCommits.set(
+      release.tag_name,
+      commits.filter((commit) => {
+        const date = Date.parse(commit.commit.committer.date);
+        return (start === null || date > start) && date <= end;
+      })
+    );
+  });
+
+  return groupedCommits;
+}
+
 async function loadReleases() {
   try {
     const response = await fetch(githubReleasesApiUrl, {
@@ -150,10 +256,21 @@ async function loadReleases() {
     releases = data
       .filter(isValidRelease)
       .sort((left, right) => Date.parse(right.published_at) - Date.parse(left.published_at));
+
+    if (releases.length > 0) {
+      const commitsUrl = new URL(githubDevelopCommitsApiUrl);
+      commitsUrl.searchParams.set("until", releases[0].published_at);
+      const commitData = await fetchGitHubPages(commitsUrl, "commits");
+      const commits = commitData.filter(isValidCommit);
+      commitsByRelease = groupCommitsByRelease(commits, releases);
+    }
+
     loadingState = "loaded";
   } catch (error) {
     loadingState = "error";
-    console.error("Could not load GitHub releases for the changelog.", error);
+    releases = [];
+    commitsByRelease = new Map();
+    console.error("Could not load GitHub changelog data.", error);
   }
 
   renderEntries(CHANGELOG_I18N[currentLanguage]);

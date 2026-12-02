@@ -1,7 +1,7 @@
 export const CHANGELOG_I18N = {
   en: {
     pageTitle: "Changelog — Sparrow",
-    metaDescription: "Release notes and updates for Sparrow.",
+    metaDescription: "All commits on Sparrow's develop branch, grouped by release.",
     nav: {
       home: "Sparrow Home",
       mainNavigation: "Main navigation",
@@ -16,12 +16,13 @@ export const CHANGELOG_I18N = {
       github: "GitHub"
     },
     pageHeading: "Changelog",
-    pageIntro: "Release notes and updates for Sparrow.",
+    pageIntro: "Every commit on the develop branch, grouped by release.",
     loadingMessage: "Loading releases from GitHub…",
     emptyMessage: "No published releases yet.",
-    errorMessage: "GitHub releases could not be loaded. You can view them directly on GitHub.",
+    errorMessage: "GitHub changelog data could not be loaded. You can view the releases directly on GitHub.",
     viewAllReleases: "View all releases on GitHub",
-    releaseNotes: "Release notes",
+    developCommits: "{count} commits on develop",
+    noDevelopCommits: "No commits on develop in this release period.",
     preRelease: "Pre-release",
     footer: {
       contact: "Contact",
@@ -31,7 +32,7 @@ export const CHANGELOG_I18N = {
   },
   de: {
     pageTitle: "Änderungen — Sparrow",
-    metaDescription: "Versionshinweise und Neuigkeiten zu Sparrow.",
+    metaDescription: "Alle Commits im develop-Branch von Sparrow, nach Releases gruppiert.",
     nav: {
       home: "Sparrow-Startseite",
       mainNavigation: "Hauptnavigation",
@@ -46,12 +47,13 @@ export const CHANGELOG_I18N = {
       github: "GitHub"
     },
     pageHeading: "Changelog",
-    pageIntro: "Versionshinweise und Neuigkeiten zu Sparrow.",
+    pageIntro: "Alle Commits im develop-Branch, nach Releases gruppiert.",
     loadingMessage: "Lade Releases von GitHub…",
     emptyMessage: "Noch keine Releases veröffentlicht.",
-    errorMessage: "Die GitHub-Releases konnten nicht geladen werden. Du kannst sie direkt auf GitHub ansehen.",
+    errorMessage: "Die GitHub-Changelog-Daten konnten nicht geladen werden. Du kannst die Releases direkt auf GitHub ansehen.",
     viewAllReleases: "Alle Releases auf GitHub ansehen",
-    releaseNotes: "Release-Hinweise",
+    developCommits: "{count} Commits auf develop",
+    noDevelopCommits: "Keine Commits auf develop in diesem Release-Zeitraum.",
     preRelease: "Vorabversion",
     footer: {
       contact: "Kontakt",

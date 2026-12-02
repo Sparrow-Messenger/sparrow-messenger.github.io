@@ -731,22 +731,18 @@ a[aria-disabled="true"] {
   font-size: 0.8rem;
 }
 
-.changelog-release-notes {
-  margin-top: 1rem;
-}
-
-.changelog-release-notes summary {
-  color: var(--primary);
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.changelog-release-notes p {
+.changelog-no-commits {
   margin: 0.75rem 0 0;
   color: var(--text-muted);
   line-height: 1.7;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.changelog-commit-meta {
+  margin-left: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.78rem;
 }
 
 .changelog-entry ul {
