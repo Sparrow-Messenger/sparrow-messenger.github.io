@@ -8,7 +8,9 @@ export const SPARROW_CONFIG = {
   websiteRepoUrl: "https://github.com/Sparrow-Messenger/sparrow-messenger",
 
   docsHomeUrl: "https://cbgm.github.io/Sparrow/",
-  docsServerHostingUrl: "https://cbgm.github.io/Sparrow/server/runtime-build-deployment/",
+  docsServerTerminalUrl: "https://github.com/cbgm/Sparrow/blob/release/1.0.0/docs/server/installation.md#2-terminal-ssh-no-desktop",
+  docsServerCoolifyUrl: "https://github.com/cbgm/Sparrow/blob/release/1.0.0/docs/server/coolify-deployment.md",
+  docsServerInstallerUrl: "https://github.com/cbgm/Sparrow/blob/release/1.0.0/docs/server/installation.md#1-installer-window",
   docsServerOverviewUrl: "https://cbgm.github.io/Sparrow/server/overview/",
   docsWhySparrowUrl: "https://cbgm.github.io/Sparrow/why-sparrow/",
   docsTransportUrl: "https://cbgm.github.io/Sparrow/features/transport/",

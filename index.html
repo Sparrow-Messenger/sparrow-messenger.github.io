@@ -208,68 +208,31 @@
         <section class="contribute-subsection" id="contribute-server" aria-labelledby="contribute-server-title">
           <h3 id="contribute-server-title" data-i18n="hosting.title">Help run a Sparrow server</h3>
           <p class="step-note" data-i18n="hosting.lead">
-            Running a server gives the network another independently operated place to pass messages. It takes a computer that can stay online and some comfort following setup instructions. It’s optional: most people can just use Sparrow on Android. The steps below walk through setup.
+            Help expand the Sparrow network by running a server. Choose a setup method below.
           </p>
 
-          <div class="server-setup-steps">
-            <div class="wb-step">
-            <h4 data-i18n="hosting.step1Title">1. Get the repository</h4>
-            <div class="terminal">
-              <div class="terminal-top">
-                <span data-i18n="hosting.terminal">Commands</span>
-                <button type="button" class="copy-btn" data-copy="git clone https://github.com/cbgm/Sparrow.git && cd Sparrow" data-i18n="common.copy">Copy</button>
+          <div class="server-guide-list">
+            <article class="server-guide-option">
+              <div class="server-guide-copy">
+                <h4 data-i18n="hosting.terminalTitle">Terminal</h4>
+                <p data-i18n="hosting.terminalIntro">Install and manage a server over SSH from the command line, without a desktop.</p>
               </div>
-              <pre><code>git clone https://github.com/cbgm/Sparrow.git
-cd Sparrow</code></pre>
-            </div>
-            </div>
-
-            <div class="wb-step">
-            <h4 data-i18n="hosting.step2Title">2. Run the Unified Installer (Recommended)</h4>
-            <p class="step-note" data-i18n="hosting.step2Desc">Use Python 3.9+ to run the operator installer window (Combined Control Plane & Community Node):</p>
-            <div class="terminal">
-              <div class="terminal-top">
-                <span data-i18n="hosting.terminal">Commands</span>
-                <button type="button" class="copy-btn" data-copy="./server/installer/Start-SparrowServer.sh" data-i18n="common.copy">Copy</button>
+              <a data-config-href="docsServerTerminalUrl" target="_blank" rel="noopener noreferrer" data-i18n="hosting.terminalLink">Terminal guide →</a>
+            </article>
+            <article class="server-guide-option">
+              <div class="server-guide-copy">
+                <h4 data-i18n="hosting.coolifyTitle">Coolify</h4>
+                <p data-i18n="hosting.coolifyIntro">Deploy the servers from your Git repository and manage them through Coolify.</p>
               </div>
-              <pre><code># Linux / macOS
-./server/installer/Start-SparrowServer.sh
-
-# Windows (Command Prompt / PowerShell)
-server\installer\Start-SparrowServer.cmd</code></pre>
-            </div>
-            </div>
-
-            <div class="wb-step">
-            <h4 data-i18n="hosting.step3Title">3. Or run via Docker Compose</h4>
-            <p class="step-note" data-i18n="hosting.step3Desc">Alternatively, run the Control Plane or Community Node stacks directly:</p>
-            <div class="terminal">
-              <div class="terminal-top">
-                <span data-i18n="hosting.terminal">Commands</span>
-                <button type="button" class="copy-btn" data-copy="docker compose -f server/control-plane/docker-compose.yml up -d --build" data-i18n="common.copy">Copy</button>
+              <a data-config-href="docsServerCoolifyUrl" target="_blank" rel="noopener noreferrer" data-i18n="hosting.coolifyLink">Coolify guide →</a>
+            </article>
+            <article class="server-guide-option">
+              <div class="server-guide-copy">
+                <h4 data-i18n="hosting.installerTitle">Installer</h4>
+                <p data-i18n="hosting.installerIntro">Use the desktop installer on Windows, macOS, or Linux to set up a server.</p>
               </div>
-              <pre><code># Control Plane (Registry & Presence)
-docker compose -f server/control-plane/docker-compose.yml up -d --build
-
-# Community Node (Gateway & Mailbox)
-docker compose -f server/community-node/docker-compose.yml up -d --build</code></pre>
-            </div>
-            </div>
-
-            <div class="wb-step">
-            <h4 data-i18n="hosting.step4Title">4. Check that it’s working</h4>
-            <div class="terminal">
-              <div class="terminal-top">
-                <span data-i18n="hosting.terminal">Commands</span>
-                <button type="button" class="copy-btn" data-copy="curl -I https://&lt;your-server-domain&gt;/index" data-i18n="common.copy">Copy</button>
-              </div>
-              <pre><code>curl -I https://&lt;your-server-domain&gt;/index</code></pre>
-            </div>
-            <p class="step-note">
-              <span data-i18n="hosting.step4NoteBefore">You’ll see </span><code>HTTP/2 200</code><span data-i18n="hosting.step4NoteAfter">. Visit </span><code>/index</code><span data-i18n="hosting.step4NoteEnd"> on your server to view health status and registry info. </span>
-              <a data-config-href="docsServerHostingUrl" target="_blank" rel="noopener noreferrer" data-i18n="hosting.docsLink">Read the server setup guide →</a>
-            </p>
-            </div>
+              <a data-config-href="docsServerInstallerUrl" target="_blank" rel="noopener noreferrer" data-i18n="hosting.installerLink">Installer guide →</a>
+            </article>
           </div>
         </section>
 

@@ -135,18 +135,16 @@ export const TRANSLATIONS = {
     hosting: {
       title: "Help run a Sparrow server",
       lead:
-        "If you know your way around setting up computers, you can run a server that forwards messages. Each independently run server gives the network another place to deliver messages. This is optional; most people can use Sparrow on Android without running one.",
-      step1Title: "1. Get the repository",
-      step2Title: "2. Run the Unified Installer (Recommended)",
-      step2Desc: "Use Python 3.9+ to run the operator installer window (Combined Control Plane & Community Node):",
-      step3Title: "3. Or run via Docker Compose",
-      step3Desc: "Alternatively, run the Control Plane or Community Node stacks directly:",
-      step4Title: "4. Check that it’s working",
-      step4NoteBefore: "You’ll see ",
-      step4NoteAfter: ". Visit ",
-      step4NoteEnd: " on your server to view health status and registry info.",
-      terminal: "Commands",
-      docsLink: "Read the server setup guide →"
+        "Help expand the Sparrow network by running a server. Choose a setup method below.",
+      terminalTitle: "Terminal",
+      terminalIntro: "Install and manage a server over SSH from the command line, without a desktop.",
+      terminalLink: "Terminal guide →",
+      coolifyTitle: "Coolify",
+      coolifyIntro: "Deploy the servers from your Git repository and manage them through Coolify.",
+      coolifyLink: "Coolify guide →",
+      installerTitle: "Installer",
+      installerIntro: "Use the desktop installer on Windows, macOS, or Linux to set up a server.",
+      installerLink: "Installer guide →"
     },
     video: {
       eyebrow: "01 / Introduction",
@@ -358,18 +356,16 @@ export const TRANSLATIONS = {
     hosting: {
       title: "Einen Sparrow-Server mitbetreiben",
       lead:
-        "Wenn du dich mit der Einrichtung von Computern auskennst, kannst du einen Server betreiben, der Nachrichten weiterleitet. Jeder unabhängig betriebene Server bietet dem Netzwerk einen weiteren Ort für die Zustellung. Das ist freiwillig – die meisten können Sparrow einfach auf Android nutzen.",
-      step1Title: "1. Repository klonen",
-      step2Title: "2. Einheitlichen Installer starten (Empfohlen)",
-      step2Desc: "Nutze Python 3.9+, um das Betreiber-Installer-Fenster zu starten (Kombinierte Control Plane & Community Node):",
-      step3Title: "3. Oder per Docker Compose ausführen",
-      step3Desc: "Alternativ kannst du Control Plane oder Community Node direkt starten:",
-      step4Title: "4. Prüfen, ob alles läuft",
-      step4NoteBefore: "Du siehst ",
-      step4NoteAfter: ". Rufe ",
-      step4NoteEnd: " auf deinem Server auf, um den Status und die Registry-Infos zu sehen.",
-      terminal: "Befehle",
-      docsLink: "Anleitung zum Einrichten eines Servers lesen →"
+        "Hilf dabei, das Sparrow-Netzwerk zu erweitern, indem du einen Server betreibst. Wähle unten eine Einrichtungsmethode.",
+      terminalTitle: "Terminal",
+      terminalIntro: "Richte einen Server per SSH und Kommandozeile ein – ganz ohne Desktop.",
+      terminalLink: "Terminal-Anleitung →",
+      coolifyTitle: "Coolify",
+      coolifyIntro: "Stelle die Server aus deinem Git-Repository bereit und verwalte sie mit Coolify.",
+      coolifyLink: "Coolify-Anleitung →",
+      installerTitle: "Installer",
+      installerIntro: "Richte einen Server mit dem Desktop-Installer unter Windows, macOS oder Linux ein.",
+      installerLink: "Installer-Anleitung →"
     },
     video: {
       eyebrow: "01 / Einführung",
