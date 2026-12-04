@@ -192,6 +192,13 @@ function isValidCommit(commit) {
   }
 }
 
+function isMergeCommit(commit) {
+  return (
+    (Array.isArray(commit.parents) && commit.parents.length > 1) ||
+    /^merge\b/i.test(commit.commit.message.trim())
+  );
+}
+
 async function fetchGitHubPages(apiUrl, resourceName) {
   const results = [];
   let page = 1;
@@ -261,7 +268,7 @@ async function loadReleases() {
       const commitsUrl = new URL(githubDevelopCommitsApiUrl);
       commitsUrl.searchParams.set("until", releases[0].published_at);
       const commitData = await fetchGitHubPages(commitsUrl, "commits");
-      const commits = commitData.filter(isValidCommit);
+      const commits = commitData.filter(isValidCommit).filter((commit) => !isMergeCommit(commit));
       commitsByRelease = groupCommitsByRelease(commits, releases);
     }
 
