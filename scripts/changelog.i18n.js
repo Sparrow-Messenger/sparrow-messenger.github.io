@@ -27,7 +27,8 @@ export const CHANGELOG_I18N = {
     footer: {
       contact: "Contact",
       privacy: "Privacy policy",
-      changelog: "Changelog"
+      changelog: "Changelog",
+      plannedFeatures: "Planned features"
     }
   },
   de: {
@@ -58,7 +59,8 @@ export const CHANGELOG_I18N = {
     footer: {
       contact: "Kontakt",
       privacy: "Datenschutzerklärung",
-      changelog: "Changelog"
+      changelog: "Changelog",
+      plannedFeatures: "Geplante Funktionen"
     }
   }
 };

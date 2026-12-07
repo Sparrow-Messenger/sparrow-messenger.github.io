@@ -657,6 +657,93 @@ a[aria-disabled="true"] {
   margin-bottom: 0.5rem;
 }
 
+.planned-features-content h1 {
+  font-size: clamp(2.5rem, 5.8vw, 3.8rem);
+  margin-bottom: 0.75rem;
+}
+
+.planned-features-band {
+  min-height: calc(100vh - 164px);
+  padding: 4.5rem 0 5.5rem;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(700px 360px at 50% 0%, rgba(0, 153, 184, 0.11), transparent 72%),
+    radial-gradient(rgba(0, 153, 184, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+
+.planned-features-band .container {
+  width: min(920px, 100% - 2.5rem);
+}
+
+.planned-features-content > .eyebrow {
+  margin-bottom: 0.75rem;
+}
+
+.planned-features-intro {
+  color: var(--text-muted);
+  max-width: 650px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.planned-features-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: planned-feature;
+}
+
+.planned-feature {
+  min-height: 190px;
+  padding: 1.4rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 12px 30px -22px rgba(11, 25, 36, 0.45);
+  counter-increment: planned-feature;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.planned-feature:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 153, 184, 0.65);
+  box-shadow: 0 16px 34px -20px rgba(11, 25, 36, 0.4);
+}
+
+.planned-feature::before {
+  content: counter(planned-feature, decimal-leading-zero);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2rem;
+  margin-bottom: 1rem;
+  border-radius: 5px;
+  background: rgba(0, 153, 184, 0.1);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.planned-feature h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+.planned-feature p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
 .policy-date {
   margin: 0 0 2.5rem;
   color: var(--text-muted);
@@ -861,6 +948,23 @@ a[aria-disabled="true"] {
 @media (max-width: 860px) {
   .nav-links {
     display: none;
+  }
+
+  @media (max-width: 620px) {
+    .planned-features-band {
+      padding: 3.25rem 0 4rem;
+    }
+
+    .planned-features-list {
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .planned-feature {
+      min-height: 0;
+      padding: 1.2rem;
+    }
   }
 
 

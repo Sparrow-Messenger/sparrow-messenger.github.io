@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planned Features — Sparrow</title>
+  <meta name="description" content="Features planned for future versions of Sparrow." />
+  <meta name="theme-color" content="#EEF2F5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="../" class="brand" data-feature-aria-en="Sparrow Home" data-feature-aria-de="Sparrow-Startseite">
+        <img src="../assets/favicon.svg" alt="" width="26" height="26" />
+        <span>Sparrow</span>
+      </a>
+
+      <nav class="nav-links" data-feature-en="Main navigation" data-feature-de="Hauptnavigation" aria-label="Main navigation">
+        <a href="../#preview" data-feature-en="Introduction" data-feature-de="Einführung">Introduction</a>
+        <a href="../#how-it-works" data-feature-en="How it works" data-feature-de="So funktioniert’s">How it works</a>
+        <a href="../#contribute" data-feature-en="Contribute" data-feature-de="Beitragen">Contribute</a>
+        <a href="https://cbgm.github.io/Sparrow/" target="_blank" rel="noopener noreferrer" data-feature-en="Documentation" data-feature-de="Dokumentation">Documentation</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" data-feature-en="Language switch" data-feature-de="Sprachauswahl" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-feature-language="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-feature-language="de" aria-pressed="false">DE</button>
+        </div>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          data-feature-en="Toggle navigation"
+          data-feature-de="Navigation umschalten"
+          aria-label="Toggle navigation"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" data-feature-en="Mobile navigation" data-feature-de="Mobile Navigation" aria-label="Mobile navigation">
+      <a href="../#preview" data-feature-en="Introduction" data-feature-de="Einführung">Introduction</a>
+      <a href="../#how-it-works" data-feature-en="How it works" data-feature-de="So funktioniert’s">How it works</a>
+      <a href="../#contribute" data-feature-en="Contribute" data-feature-de="Beitragen">Contribute</a>
+      <a href="https://cbgm.github.io/Sparrow/" target="_blank" rel="noopener noreferrer" data-feature-en="Documentation" data-feature-de="Dokumentation">Documentation</a>
+    </nav>
+  </header>
+
+  <main class="band band-base planned-features-band">
+    <section class="container planned-features-content" aria-labelledby="planned-features-title">
+      <span class="eyebrow" data-feature-en="Roadmap / Proposed features" data-feature-de="Roadmap / Vorgeschlagene Funktionen">Roadmap / Proposed features</span>
+      <h1 id="planned-features-title" data-feature-en="Planned features" data-feature-de="Geplante Funktionen">Planned features</h1>
+      <p class="planned-features-intro" data-feature-en="These ideas are planned for future versions of Sparrow. They are not available yet, and plans may change." data-feature-de="Diese Funktionen sind für künftige Versionen von Sparrow geplant. Sie sind noch nicht verfügbar, und die Pläne können sich ändern.">These ideas are planned for future versions of Sparrow. They are not available yet, and plans may change.</p>
+
+      <ol class="planned-features-list">
+        <li class="planned-feature">
+          <h2 data-feature-en="Pattern-protected automatic wipe" data-feature-de="Automatisches Löschen mit Musterschutz">Pattern-protected automatic wipe</h2>
+          <p data-feature-en="Set a security pattern to trigger an automatic wipe of Sparrow’s locally stored data. This could help limit what remains accessible if your phone is lost or accessed by someone else, with safeguards intended to make forensic recovery harder." data-feature-de="Lege ein Sicherheitsmuster fest, das automatisch die lokal gespeicherten Sparrow-Daten löscht. So könnten bei Verlust des Handys oder Zugriff durch andere weniger Daten zugänglich bleiben. Schutzmaßnahmen sollen eine forensische Wiederherstellung erschweren.">Set a security pattern to trigger an automatic wipe of Sparrow’s locally stored data. This could help limit what remains accessible if your phone is lost or accessed by someone else, with safeguards intended to make forensic recovery harder.</p>
+        </li>
+        <li class="planned-feature">
+          <h2 data-feature-en="Automatic encryption of older messages" data-feature-de="Automatische Verschlüsselung älterer Nachrichten">Automatic encryption of older messages</h2>
+          <p data-feature-en="Older messages in the local database would be encrypted automatically as they age. This would add protection to chat history stored on your device and help reduce exposure if someone gains access to Sparrow’s local data." data-feature-de="Ältere Nachrichten in der lokalen Datenbank würden mit der Zeit automatisch verschlüsselt. Das würde den auf deinem Gerät gespeicherten Chatverlauf zusätzlich schützen und das Risiko verringern, falls jemand Zugriff auf Sparrows lokale Daten erhält.">Older messages in the local database would be encrypted automatically as they age. This would add protection to chat history stored on your device and help reduce exposure if someone gains access to Sparrow’s local data.</p>
+        </li>
+        <li class="planned-feature">
+          <h2 data-feature-en="Chat export" data-feature-de="Chats exportieren">Chat export</h2>
+          <p data-feature-en="Save a copy of a conversation as a file outside Sparrow. This would let you keep a personal archive or transfer a chat history when you need it, while making clear that an exported copy is no longer protected by the app." data-feature-de="Speichere eine Kopie eines Gesprächs als Datei außerhalb von Sparrow. So kannst du einen Chatverlauf persönlich archivieren oder bei Bedarf übertragen. Ein exportierter Verlauf wird dabei nicht mehr durch die App geschützt.">Save a copy of a conversation as a file outside Sparrow. This would let you keep a personal archive or transfer a chat history when you need it, while making clear that an exported copy is no longer protected by the app.</p>
+        </li>
+        <li class="planned-feature">
+          <h2 data-feature-en="Delete voice messages" data-feature-de="Sprachnachrichten löschen">Delete voice messages</h2>
+          <p data-feature-en="Delete voice messages from a conversation when you no longer want to keep them. This would give you more control over audio shared in a chat and help free up space used by recordings." data-feature-de="Lösche Sprachnachrichten aus einem Gespräch, wenn du sie nicht mehr behalten möchtest. So hast du mehr Kontrolle über geteilte Audiodateien und kannst Speicherplatz freigeben, den Aufnahmen belegen.">Delete voice messages from a conversation when you no longer want to keep them. This would give you more control over audio shared in a chat and help free up space used by recordings.</p>
+        </li>
+        <li class="planned-feature">
+          <h2 data-feature-en="Filter media by date range" data-feature-de="Medien nach Zeitraum filtern">Filter media by date range</h2>
+          <p data-feature-en="Filter shared photos, videos, and other media by a start and end date. Review items from that period and select what to delete, making it easier to find older files without searching through every conversation." data-feature-de="Filtere geteilte Fotos, Videos und andere Medien nach Start- und Enddatum. Sieh dir die Treffer an und wähle aus, was gelöscht werden soll. So findest du ältere Dateien, ohne jedes Gespräch durchsuchen zu müssen.">Filter shared photos, videos, and other media by a start and end date. Review items from that period and select what to delete, making it easier to find older files without searching through every conversation.</p>
+        </li>
+        <li class="planned-feature">
+          <h2 data-feature-en="Message drafts" data-feature-de="Nachrichtenentwürfe">Message drafts</h2>
+          <p data-feature-en="Unsent messages could be saved as drafts and reopened later. Pick up where you left off instead of rewriting a message after leaving a chat or getting interrupted." data-feature-de="Nicht gesendete Nachrichten könnten als Entwürfe gespeichert und später wieder geöffnet werden. So kannst du nach einer Unterbrechung dort weiterschreiben, wo du aufgehört hast, statt die Nachricht neu zu verfassen.">Unsent messages could be saved as drafts and reopened later. Pick up where you left off instead of rewriting a message after leaving a chat or getting interrupted.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="https://github.com/cbgm/Sparrow" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://cbgm.github.io/Sparrow/" target="_blank" rel="noopener noreferrer" data-feature-en="Documentation" data-feature-de="Dokumentation">Documentation</a>
+        <a href="../#contribute-community" data-feature-en="Contact" data-feature-de="Kontakt">Contact</a>
+        <a href="../#contribute" data-feature-en="Contribute" data-feature-de="Beitragen">Contribute</a>
+        <a href="./privacy.html" data-feature-en="Privacy policy" data-feature-de="Datenschutzerklärung">Privacy policy</a>
+        <a href="./changelog.html" data-feature-en="Changelog" data-feature-de="Changelog">Changelog</a>
+        <a href="./planned-features.html" data-feature-en="Planned features" data-feature-de="Geplante Funktionen">Planned features</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const languageKey = "sparrow_lang";
+    const storedLanguage = localStorage.getItem(languageKey);
+    const initialLanguage = storedLanguage === "en" || storedLanguage === "de"
+      ? storedLanguage
+      : navigator.language.toLowerCase().startsWith("de")
+        ? "de"
+        : "en";
+
+    function setLanguage(language) {
+      document.documentElement.lang = language;
+      document.title = language === "de" ? "Geplante Funktionen — Sparrow" : "Planned Features — Sparrow";
+      document.querySelector('meta[name="description"]').setAttribute(
+        "content",
+        language === "de"
+          ? "Für künftige Versionen von Sparrow geplante Funktionen."
+          : "Features planned for future versions of Sparrow."
+      );
+      document.querySelectorAll("[data-feature-en][data-feature-de]").forEach((element) => {
+        const label = element.dataset[language === "de" ? "featureDe" : "featureEn"];
+        if (element.matches("a, span") || element.matches("h1, h2, p")) {
+          element.textContent = label;
+        } else {
+          element.setAttribute("aria-label", label);
+        }
+      });
+      document.querySelectorAll("[data-feature-aria-en][data-feature-aria-de]").forEach((element) => {
+        element.setAttribute("aria-label", element.dataset[language === "de" ? "featureAriaDe" : "featureAriaEn"]);
+      });
+      document.querySelectorAll("[data-feature-language]").forEach((button) => {
+        const selected = button.dataset.featureLanguage === language;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      localStorage.setItem(languageKey, language);
+    }
+
+    document.querySelectorAll("[data-feature-language]").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.featureLanguage));
+    });
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileNav = document.getElementById("mobile-nav");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    setLanguage(initialLanguage);
+  </script>
+</body>
+</html>
