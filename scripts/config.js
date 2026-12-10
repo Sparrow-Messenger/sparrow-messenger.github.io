@@ -15,7 +15,7 @@ export const SPARROW_CONFIG = {
   docsWhySparrowUrl: "https://cbgm.github.io/Sparrow/why-sparrow/",
   docsTransportUrl: "https://cbgm.github.io/Sparrow/features/transport/",
 
-  betaReleaseUrl: "https://github.com/cbgm/Sparrow/releases/tag/v1.0.0-beta.3",
+  betaReleaseUrl: "https://github.com/cbgm/Sparrow/releases/tag/v1.0.0-beta.4",
   youtubeVideoUrl: "https://youtu.be/olWN2dFN11Y?si=si3Jy6sL2xDPxl-F",
   youtubeVideoId: "olWN2dFN11Y",
 
